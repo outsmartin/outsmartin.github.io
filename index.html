@@ -1,6 +1,217 @@
-<p>There once was a man from Berlin</p>
-<p>He said: “Writing bad code is a sin”</p>
-<p>The language doesn’t matter</p>
-<p>Just always trying to be better</p>
-<p>He shares his knowledge with his kin</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>outsmartin@linux:~</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
+    body {
+      background-color: #0c0c0c;
+      color: #33ff33;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-shadow: 0 0 5px rgba(51, 255, 51, 0.7);
+    }
+
+    .terminal {
+      width: 100%;
+      max-width: 800px;
+      background-color: #1a1a1a;
+      border: 1px solid #33ff33;
+      border-radius: 8px;
+      box-shadow: 0 0 20px rgba(51, 255, 51, 0.3),
+                  inset 0 0 60px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    .terminal-header {
+      background-color: #2d2d2d;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #33ff33;
+    }
+
+    .terminal-buttons {
+      display: flex;
+      gap: 0.5rem;
+      margin-right: 1rem;
+    }
+
+    .terminal-button {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .terminal-button.close { background-color: #ff5f56; }
+    .terminal-button.minimize { background-color: #ffbd2e; }
+    .terminal-button.maximize { background-color: #27c93f; }
+
+    .terminal-title {
+      color: #888;
+      font-size: 0.85rem;
+      flex-grow: 1;
+      text-align: center;
+      text-shadow: none;
+    }
+
+    .terminal-body {
+      padding: 2rem;
+    }
+
+    .prompt-line {
+      margin-bottom: 1rem;
+    }
+
+    .prompt {
+      color: #33ff33;
+    }
+
+    .prompt .user {
+      color: #33ff33;
+      font-weight: bold;
+    }
+
+    .prompt .host {
+      color: #33ff33;
+    }
+
+    .prompt .path {
+      color: #33aaff;
+    }
+
+    .prompt .symbol {
+      color: #ff5f56;
+      margin: 0 0.5rem;
+    }
+
+    .poem {
+      margin: 1.5rem 0;
+    }
+
+    .poem p {
+      margin-bottom: 0.25rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 1.2em;
+      background-color: #33ff33;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px dashed #33ff33;
+      text-align: center;
+    }
+
+    .footer a {
+      color: #33aaff;
+      text-decoration: none;
+      text-shadow: 0 0 5px rgba(51, 170, 255, 0.7);
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+      background-color: #33aaff;
+      color: #0c0c0c;
+      text-shadow: none;
+    }
+
+    .footer a:hover::before {
+      content: "[ ";
+    }
+
+    .footer a:hover::after {
+      content: " ]";
+    }
+
+    /* Scanline effect */
+    .terminal::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      pointer-events: none;
+    }
+
+    .terminal {
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal">
+    <div class="terminal-header">
+      <div class="terminal-buttons">
+        <span class="terminal-button close"></span>
+        <span class="terminal-button minimize"></span>
+        <span class="terminal-button maximize"></span>
+      </div>
+      <span class="terminal-title">outsmartin@linux: ~</span>
+    </div>
+    <div class="terminal-body">
+      <div class="prompt-line">
+        <span class="prompt">
+          <span class="user">outsmartin</span>@<span class="host">linux</span>:<span class="path">~</span><span class="symbol">$</span>
+        </span>
+        <span>cat poem.txt</span>
+      </div>
+
+      <div class="poem">
+        <p>There once was a man from Berlin</p>
+        <p>He said: &ldquo;Writing bad code is a sin&rdquo;</p>
+        <p>The language doesn&rsquo;t matter</p>
+        <p>Just always trying to be better</p>
+        <p>He shares his knowledge with his kin</p>
+      </div>
+
+      <div class="prompt-line">
+        <span class="prompt">
+          <span class="user">outsmartin</span>@<span class="host">linux</span>:<span class="path">~</span><span class="symbol">$</span>
+        </span>
+        <span class="cursor"></span>
+      </div>
+
+      <div class="footer">
+        <p>~/links $ ls -la</p>
+        <p>
+          <a href="https://pingpong.outsmartin.de">pingpong.outsmartin.de</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
